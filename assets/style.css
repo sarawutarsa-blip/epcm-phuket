@@ -1026,4 +1026,83 @@ body {
   .kpi-grid, .manpower-grid-4, .action-kpi-row {
     grid-template-columns: 1fr;
   }
+  .page-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 14px;
+  }
+  .page-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* Helper classes for responsive table columns */
+.mobile-only-sub {
+  display: none;
+}
+.mobile-only-col {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* Hide non-essential columns on mobile screens */
+  .col-hide-mobile {
+    display: none !important;
+  }
+  .mobile-only-sub {
+    display: block !important;
+  }
+  .mobile-only-col {
+    display: table-cell !important;
+  }
+
+  /* Prevent table containers from forcing horizontal window overflow */
+  .table-responsive {
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+  .payment-summary-table,
+  .payment-inst-table,
+  .luxury-table,
+  .cost-table,
+  .cost-summary-rollup-table {
+    min-width: 0 !important;
+  }
+  .payment-summary-table th,
+  .payment-summary-table td {
+    width: auto !important;
+  }
+
+  /* Mobile text size constraint: no smaller than 13px */
+  .luxury-table th, .luxury-table td,
+  .payment-inst-table th, .payment-inst-table td,
+  .cost-table th, .cost-table td,
+  .payment-summary-table th, .payment-summary-table td,
+  .cost-summary-rollup-table th, .cost-summary-rollup-table td {
+    font-size: 13px !important;
+  }
+  .luxury-table small, .luxury-table span, .luxury-table b, .luxury-table strong, .luxury-table div,
+  .payment-inst-table small, .payment-inst-table span, .payment-inst-table b, .payment-inst-table strong, .payment-inst-table div {
+    font-size: 13px !important;
+  }
+  .status-pill {
+    font-size: 13px !important;
+    padding: 3px 8px !important;
+  }
+
+  /* Card headers wrap on mobile */
+  .cost-card-item .card-header {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .dbd-field-row {
+    grid-template-columns: 1fr;
+    gap: 2px 8px;
+  }
 }

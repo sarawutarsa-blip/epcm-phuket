@@ -665,7 +665,7 @@ function renderManpowerTrendChart() {
           <span>Daily Manpower Trend Curve · ข้อมูลสถิติย้อนหลังต่อเนื่อง (${values.length} วัน)</span>
         </div>
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-          <div style="display:flex;gap:4px;background:#f1f5f9;padding:3px;border-radius:8px">
+          <div style="display:flex;gap:4px;background:#f1f5f9;padding:3px;border-radius:8px;flex-wrap:wrap">
             <button class="btn-outline" style="padding:3px 9px;font-size:12px;border:none;${selectedTrendRange === '7' ? 'background:#fff;color:var(--navy-850);box-shadow:0 1px 3px rgba(0,0,0,0.1);font-weight:700' : 'background:transparent;color:#64748b'}" onclick="setTrendRange('7')">7 วัน</button>
             <button class="btn-outline" style="padding:3px 9px;font-size:12px;border:none;${selectedTrendRange === '14' ? 'background:#fff;color:var(--navy-850);box-shadow:0 1px 3px rgba(0,0,0,0.1);font-weight:700' : 'background:transparent;color:#64748b'}" onclick="setTrendRange('14')">14 วัน</button>
             <button class="btn-outline" style="padding:3px 9px;font-size:12px;border:none;${selectedTrendRange === '30' ? 'background:#fff;color:var(--navy-850);box-shadow:0 1px 3px rgba(0,0,0,0.1);font-weight:700' : 'background:transparent;color:#64748b'}" onclick="setTrendRange('30')">30 วัน</button>
@@ -1137,14 +1137,14 @@ function contractors() {
 
     return `
       <div class="luxury-card" style="margin-bottom:14px">
-        <div style="padding:18px 22px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:#ffffff" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none'">
+        <div style="padding:16px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;cursor:pointer;background:#ffffff" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none'">
           <div>
             <b style="font-size:16px;color:var(--navy-850)">${name}</b>
             <div style="font-size:12.5px;color:var(--slate-500);margin-top:2px">
               ${open} งานกำลังทำ · ${closed} งานแล้วเสร็จ · รวมมูลค่า ${fmt(totalVal)}
             </div>
           </div>
-          <div style="display:flex;align-items:center;gap:18px">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
             <div style="width:130px">
               <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
                 <b>${progress.toFixed(1)}%</b>
@@ -1305,7 +1305,7 @@ function renderContractorDirectory() {
   }).join('');
 
   container.innerHTML = `
-    <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(460px, 1fr));gap:20px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(min(460px, 100%), 1fr));gap:20px">
       ${cardsHtml}
     </div>
   `;
@@ -1318,6 +1318,19 @@ function contractorContract() {
     ...Object.keys(cInfo),
     ...rawContracts.map(c => c.vendor)
   ])].filter(Boolean);
+
+  // Calculate total registered capital dynamically
+  let totalRegisteredCapital = 0;
+  allNames.forEach(name => {
+    const canon = (typeof canonicalContractorName === 'function') ? canonicalContractorName(name) : name;
+    const d = cInfo[name] || cInfo[canon];
+    if (d && d[3]) {
+      const num = parseFloat(d[3].replace(/[^0-9.]/g, '')) || 0;
+      totalRegisteredCapital += num;
+    }
+  });
+  const capMillion = (totalRegisteredCapital / 1e6).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const capBillion = (totalRegisteredCapital / 1e9).toFixed(2);
 
   // Count Phuket companies
   const phuketCount = allNames.filter(n => {
@@ -1365,8 +1378,8 @@ function contractorContract() {
           <span>ทุนจดทะเบียนรวม</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><line x1="12" y1="6" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="18"/></svg>
         </div>
-        <div class="kpi-value">> ฿8.7 แสนล้าน</div>
-        <div class="kpi-subtext positive">รวมบริษัทชั้นนำระดับประเทศและท้องถิ่น</div>
+        <div class="kpi-value">${capMillion} ล้านบาท</div>
+        <div class="kpi-subtext positive">${capBillion} พันล้านบาท (คำนวณจาก 16 บริษัท)</div>
       </div>
     </div>
 
@@ -1376,10 +1389,10 @@ function contractorContract() {
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
           <input type="text" id="dbdSearch" class="form-input" placeholder="🔍 ค้นหาชื่อบริษัท / เลขทะเบียน 13 หลัก / ที่ตั้ง / หมวดธุรกิจ..." 
             value="${contractFilterState.search || ''}"
-            style="min-width:320px;height:38px;padding:6px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff"
+            style="width:100%;max-width:360px;min-width:0;height:38px;padding:6px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff"
             oninput="setContractFilter('search', this.value)" />
 
-          <div style="display:flex;gap:6px;align-items:center">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
             <button type="button" class="btn-xs" style="padding:6px 12px;border-radius:6px;cursor:pointer;border:1px solid #cbd5e1;background:${contractFilterState.region === 'all' ? 'var(--navy-850)' : '#fff'};color:${contractFilterState.region === 'all' ? '#fff' : 'var(--slate-700)'}" onclick="setContractFilter('region', 'all')">
               ทั้งหมด (${allNames.length})
             </button>
@@ -1462,7 +1475,7 @@ function manpower(index = 0) {
     
 
     <!-- Detailed breakdown cards -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(360px, 1fr));gap:18px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(360px, 100%), 1fr));gap:18px">
       ${g.map(group => {
         const teamName = group[0];
         const roles = group[1];
@@ -1637,7 +1650,7 @@ function payment(initialVendor = '', activeTab = 'summary') {
 
       resultsContainer.innerHTML = `
         <div class="luxury-card" style="padding:0;overflow:hidden">
-          <div class="card-header" style="background:#f8fafc;display:flex;justify-content:space-between;align-items:center;padding:14px 20px">
+          <div class="card-header" style="background:#f8fafc;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 20px">
             <h2 style="font-size:16px;margin:0">
               สรุปรายงานการวางบิลและยอดสัญญา (${contracts.length} สัญญา)
               <span style="font-size:13px;font-weight:400;color:var(--slate-500);margin-left:8px">(แสดง ${filteredContracts.length} รายการ)</span>
@@ -1645,17 +1658,17 @@ function payment(initialVendor = '', activeTab = 'summary') {
             <small style="color:var(--slate-500)">* คลิกที่แถวหรือปุ่ม "ดูงวดงาน" เพื่อเปิดดูรายละเอียดงวดเงิน</small>
           </div>
           <div class="table-responsive">
-            <table class="luxury-table" style="font-size:13.5px">
+            <table class="luxury-table payment-summary-table" style="font-size:13.5px">
               <thead>
                 <tr>
-                  <th style="width:45px;text-align:center">#</th>
+                  <th class="col-hide-mobile" style="width:45px;text-align:center">#</th>
                   <th style="width:230px">ผู้รับเหมา (Vendor)</th>
-                  <th>งาน / รายละเอียดสัญญา</th>
+                  <th class="col-hide-mobile">งาน / รายละเอียดสัญญา</th>
                   <th style="text-align:right;width:140px">มูลค่าสัญญา</th>
-                  <th style="text-align:right;width:130px;color:#16a34a">จ่ายเงินแล้ว</th>
-                  <th style="text-align:right;width:130px;color:#d97706">วางบิลรอจ่าย</th>
-                  <th style="text-align:right;width:120px;color:#64748b">ยังไม่วางบิล</th>
-                  <th style="text-align:center;width:80px">% จ่าย</th>
+                  <th class="col-hide-mobile" style="text-align:right;width:130px;color:#16a34a">จ่ายเงินแล้ว</th>
+                  <th class="col-hide-mobile" style="text-align:right;width:130px;color:#d97706">วางบิลรอจ่าย</th>
+                  <th class="col-hide-mobile" style="text-align:right;width:120px;color:#64748b">ยังไม่วางบิล</th>
+                  <th class="col-hide-mobile" style="text-align:center;width:80px">% จ่าย</th>
                   <th style="text-align:center;width:130px">สถานะสัญญา</th>
                   <th style="text-align:center;width:105px">งวดงาน</th>
                 </tr>
@@ -1667,20 +1680,24 @@ function payment(initialVendor = '', activeTab = 'summary') {
                   const isClosed = (c.status && c.status.toLowerCase().includes('close')) || (c.unbilled === 0 && c.billed === 0 && c.paid > 0);
                   return `
                     <tr style="cursor:pointer;${isClosed ? 'background:#fcfdfd' : ''}" onclick="toggleContractDrawer(${c.no})">
-                      <td style="text-align:center;font-weight:700;color:var(--slate-500)">${c.no}</td>
+                      <td class="col-hide-mobile" style="text-align:center;font-weight:700;color:var(--slate-500)">${c.no}</td>
                       <td>
-                        <strong>${c.vendor}</strong>
-                        ${c.po ? `<br><small style="color:var(--slate-500);font-size:11.5px">PO: ${c.po}</small>` : ''}
+                        <strong style="font-size:13px">${c.vendor}</strong>
+                        <div class="mobile-only-sub" style="display:none;font-size:13px;color:var(--slate-600);margin-top:2px">
+                          <span>${c.work}</span>
+                          ${c.paid > 0 ? ` · จ่าย: <b style="color:#16a34a">${money(c.paid)}</b>` : ''}
+                        </div>
+                        ${c.po ? `<small class="col-hide-mobile" style="color:var(--slate-500);font-size:11.5px"><br>PO: ${c.po}</small>` : ''}
                       </td>
-                      <td>
+                      <td class="col-hide-mobile">
                         <span>${c.work}</span>
                         ${c.contractNo && c.contractNo !== 'Non' ? `<br><small style="color:var(--slate-400);font-size:11px">สัญญา: ${c.contractNo}</small>` : ''}
                       </td>
-                      <td class="money-cell" style="font-weight:700;color:var(--navy-850)">${money(c.value)}</td>
-                      <td class="money-cell" style="color:#16a34a;font-weight:600">${money(c.paid)}</td>
-                      <td class="money-cell" style="color:#d97706;font-weight:600">${c.billed > 0 ? money(c.billed) : '-'}</td>
-                      <td class="money-cell" style="color:var(--slate-500)">${c.unbilled > 0 ? money(c.unbilled) : '-'}</td>
-                      <td style="text-align:center">
+                      <td class="money-cell" style="font-weight:700;color:var(--navy-850);font-size:13px">${money(c.value)}</td>
+                      <td class="col-hide-mobile money-cell" style="color:#16a34a;font-weight:600">${money(c.paid)}</td>
+                      <td class="col-hide-mobile money-cell" style="color:#d97706;font-weight:600">${c.billed > 0 ? money(c.billed) : '-'}</td>
+                      <td class="col-hide-mobile money-cell" style="color:var(--slate-500)">${c.unbilled > 0 ? money(c.unbilled) : '-'}</td>
+                      <td class="col-hide-mobile" style="text-align:center">
                         <span style="font-weight:700;color:${pct >= 100 ? '#16a34a' : 'var(--navy-850)'}">${pct}%</span>
                       </td>
                       <td style="text-align:center">
@@ -1704,14 +1721,14 @@ function payment(initialVendor = '', activeTab = 'summary') {
                             </span>
                           </div>
                           ${cInsts.length > 0 ? `
-                            <table style="width:100%;border-collapse:collapse;font-size:12.5px">
+                            <table style="width:100%;border-collapse:collapse;font-size:13px">
                               <thead>
                                 <tr style="background:#f1f5f9;color:var(--slate-600);text-align:left">
                                   <th style="padding:6px 8px">งวดงาน / เงื่อนไข</th>
-                                  <th style="padding:6px 8px">เลขที่ใบวางบิล</th>
-                                  <th style="padding:6px 8px;text-align:right">มูลค่า (ex VAT)</th>
+                                  <th class="col-hide-mobile" style="padding:6px 8px">เลขที่ใบวางบิล</th>
+                                  <th class="col-hide-mobile" style="padding:6px 8px;text-align:right">มูลค่า (ex VAT)</th>
                                   <th style="padding:6px 8px;text-align:right;color:#16a34a">ยอดโอนสุทธิ</th>
-                                  <th style="padding:6px 8px;text-align:center">ครบกำหนด</th>
+                                  <th class="col-hide-mobile" style="padding:6px 8px;text-align:center">ครบกำหนด</th>
                                   <th style="padding:6px 8px;text-align:center">สถานะ</th>
                                 </tr>
                               </thead>
@@ -1719,12 +1736,16 @@ function payment(initialVendor = '', activeTab = 'summary') {
                                 ${cInsts.map(inst => `
                                   <tr style="border-bottom:1px solid #f1f5f9">
                                     <td style="padding:6px 8px;font-weight:500">
-                                      ${inst.desc}
+                                      <div style="font-weight:600;color:var(--navy-850);font-size:13px">${inst.desc}</div>
+                                      <div class="mobile-only-sub" style="display:none;font-size:13px;color:var(--slate-500);margin-top:2px">
+                                        ${inst.invoice ? `<span>INV: ${inst.invoice}</span> · ` : ''}
+                                        <span>ครบกำหนด: ${inst.dueDate || '-'}</span>
+                                      </div>
                                     </td>
-                                    <td style="padding:6px 8px;font-family:monospace;color:var(--slate-700)">${inst.invoice || '-'}</td>
-                                    <td style="padding:6px 8px;text-align:right;font-weight:600">${money(inst.amount)}</td>
-                                    <td style="padding:6px 8px;text-align:right;font-weight:700;color:#16a34a">${inst.netTransfer > 0 ? money(inst.netTransfer) : '-'}</td>
-                                    <td style="padding:6px 8px;text-align:center;color:var(--slate-600)">${inst.dueDate || '-'}</td>
+                                    <td class="col-hide-mobile" style="padding:6px 8px;font-family:monospace;color:var(--slate-700)">${inst.invoice || '-'}</td>
+                                    <td class="col-hide-mobile" style="padding:6px 8px;text-align:right;font-weight:600">${money(inst.amount)}</td>
+                                    <td style="padding:6px 8px;text-align:right;font-weight:700;color:#16a34a;font-size:13px">${inst.netTransfer > 0 ? money(inst.netTransfer) : '-'}</td>
+                                    <td class="col-hide-mobile" style="padding:6px 8px;text-align:center;color:var(--slate-600)">${inst.dueDate || '-'}</td>
                                     <td style="padding:6px 8px;text-align:center">${badge(inst.status)}</td>
                                   </tr>
                                 `).join('')}
@@ -1739,13 +1760,16 @@ function payment(initialVendor = '', activeTab = 'summary') {
               </tbody>
               <tfoot>
                 <tr style="background:#f1f5f9;font-weight:700;border-top:2px solid var(--slate-300)">
-                  <td colspan="3" style="padding:12px;font-size:14px">รวมทั้งหมด (${filteredContracts.length} รายการ)</td>
-                  <td class="money-cell" style="font-size:15px;color:var(--navy-850)">${money(subVal)}</td>
-                  <td class="money-cell" style="font-size:15px;color:#16a34a">${money(subPaid)}</td>
-                  <td class="money-cell" style="font-size:15px;color:#d97706">${money(subBilled)}</td>
-                  <td class="money-cell" style="font-size:15px;color:var(--slate-500)">${money(subUnbilled)}</td>
-                  <td style="text-align:center;font-size:14px">${subVal ? ((subPaid / subVal) * 100).toFixed(1) : 0}%</td>
-                  <td colspan="2"></td>
+                  <td class="col-hide-mobile" style="width:45px"></td>
+                  <td style="padding:10px 8px;font-size:13px;color:var(--navy-850)">รวมทั้งหมด (${filteredContracts.length} รายการ)</td>
+                  <td class="col-hide-mobile"></td>
+                  <td class="money-cell" style="font-size:13px;color:var(--navy-850);padding:10px 8px">${money(subVal)}</td>
+                  <td class="col-hide-mobile money-cell" style="font-size:15px;color:#16a34a">${money(subPaid)}</td>
+                  <td class="col-hide-mobile money-cell" style="font-size:15px;color:#d97706">${money(subBilled)}</td>
+                  <td class="col-hide-mobile money-cell" style="font-size:15px;color:var(--slate-500)">${money(subUnbilled)}</td>
+                  <td class="col-hide-mobile" style="text-align:center;font-size:14px">${subVal ? ((subPaid / subVal) * 100).toFixed(1) : 0}%</td>
+                  <td style="padding:0"></td>
+                  <td style="padding:0"></td>
                 </tr>
               </tfoot>
             </table>
@@ -1822,15 +1846,15 @@ function payment(initialVendor = '', activeTab = 'summary') {
 
               <!-- Vendor Installments Table -->
               <div class="table-responsive">
-                <table class="luxury-table" style="font-size:12.5px;margin:0">
+                <table class="luxury-table payment-inst-table" style="font-size:13px;margin:0">
                   <thead>
                     <tr style="background:#f8fafc">
                       <th style="width:45px;text-align:center">งวด</th>
                       <th>รายละเอียดงวดงาน / ขอบเขตงาน</th>
-                      <th style="width:130px">เลขที่ใบแจ้งหนี้/INV</th>
-                      <th style="text-align:right;width:130px">มูลค่า (ex VAT)</th>
+                      <th class="col-hide-mobile" style="width:130px">เลขที่ใบแจ้งหนี้/INV</th>
+                      <th class="col-hide-mobile" style="text-align:right;width:130px">มูลค่า (ex VAT)</th>
                       <th style="text-align:right;width:130px;color:#16a34a">ยอดโอนสุทธิ</th>
-                      <th style="text-align:center;width:105px">กำหนดชำระ</th>
+                      <th class="col-hide-mobile" style="text-align:center;width:105px">กำหนดชำระ</th>
                       <th style="text-align:center;width:140px">สถานะ</th>
                     </tr>
                   </thead>
@@ -1839,24 +1863,30 @@ function payment(initialVendor = '', activeTab = 'summary') {
                       <tr style="${iIdx % 2 === 1 ? 'background:#fcfdfd' : 'background:#fff'}">
                         <td style="text-align:center;font-weight:600;color:var(--slate-400)">${iIdx + 1}</td>
                         <td>
-                          <div style="font-weight:600;color:var(--navy-850)">${inst.desc}</div>
+                          <div style="font-weight:600;color:var(--navy-850);font-size:13px">${inst.desc}</div>
+                          <div class="mobile-only-sub" style="display:none;font-size:13px;color:var(--slate-500);margin-top:2px">
+                            ${inst.invoice ? `<span>INV: ${inst.invoice}</span> · ` : ''}
+                            <span>ครบกำหนด: ${inst.dueDate || '-'}</span>
+                            ${inst.amount ? ` · <span>(ex VAT: ${money(inst.amount)})</span>` : ''}
+                          </div>
                         </td>
-                        <td style="font-family:monospace;font-size:12px;color:var(--slate-700)">${inst.invoice || '-'}</td>
-                        <td class="money-cell" style="font-weight:600">${money(inst.amount)}</td>
-                        <td class="money-cell" style="font-weight:700;color:#16a34a">${inst.netTransfer > 0 ? money(inst.netTransfer) : '-'}</td>
-                        <td style="text-align:center;color:var(--slate-600);font-size:12px">${inst.dueDate || '-'}</td>
+                        <td class="col-hide-mobile" style="font-family:monospace;font-size:12px;color:var(--slate-700)">${inst.invoice || '-'}</td>
+                        <td class="col-hide-mobile money-cell" style="font-weight:600">${money(inst.amount)}</td>
+                        <td class="money-cell" style="font-weight:700;color:#16a34a;font-size:13px">${inst.netTransfer > 0 ? money(inst.netTransfer) : '-'}</td>
+                        <td class="col-hide-mobile" style="text-align:center;color:var(--slate-600);font-size:12px">${inst.dueDate || '-'}</td>
                         <td style="text-align:center">${badge(inst.status)}</td>
                       </tr>
                     `).join('')}
                   </tbody>
                   <tfoot>
                     <tr style="background:#f1f5f9;font-weight:700;border-top:1px solid #cbd5e1">
-                      <td colspan="3" style="padding:10px 16px;color:var(--navy-850);font-size:13px">
+                      <td colspan="2" class="desktop-only-colspan-3" style="padding:10px 16px;color:var(--navy-850);font-size:13px">
                         รวมเฉพาะ <strong>${group.vendor}</strong> (${group.installments.length} งวดงาน)
                       </td>
-                      <td class="money-cell" style="font-size:13px;color:var(--navy-850)">${money(vTotEx)}</td>
+                      <td class="col-hide-mobile money-cell" style="font-size:13px;color:var(--navy-850)">${money(vTotEx)}</td>
                       <td class="money-cell" style="font-size:13px;color:#16a34a">${money(vTotNet)}</td>
-                      <td colspan="2"></td>
+                      <td class="col-hide-mobile" colspan="2"></td>
+                      <td class="mobile-only-col" style="display:none"></td>
                     </tr>
                   </tfoot>
                 </table>
@@ -2045,7 +2075,7 @@ function cost() {
     <div id="costCompanyList">
       ${companySummaries.map((c, i) => `
         <div class="luxury-card cost-card-item" id="comp-card-${i}" data-vendor="${c.name}" style="margin-bottom:16px;border-left:4px solid ${c.allClosed ? '#10b981' : '#1e3a8a'};box-shadow:0 1px 3px rgba(0,0,0,0.05)">
-          <div class="card-header" style="background:#f8fafc;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--slate-200)">
+          <div class="card-header" style="background:#f8fafc;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--slate-200)">
             <div style="display:flex;align-items:center;gap:8px">
               <span style="font-size:15px">${c.allClosed ? '✅' : '🏢'}</span>
               <b style="font-size:14px;color:var(--navy-850)">${i + 1}. ${c.name}</b>
@@ -2204,7 +2234,7 @@ function meeting(index = 0) {
     </div>
 
     <!-- Agendas -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(460px, 1fr));gap:18px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(460px, 100%), 1fr));gap:18px">
       ${m.agendas.map((a, i) => `
         <div class="luxury-card">
           <div class="card-header" style="background:#f8fafc">
@@ -2382,7 +2412,7 @@ function monthlyReport() {
 
     <div style="display:grid;gap:18px">
       ${monthlyReports.map(r => `
-        <div class="luxury-card" style="padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-left:5px solid var(--gold-500)">
+        <div class="luxury-card" style="padding:18px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;border-left:5px solid var(--gold-500)">
           <div style="display:flex;align-items:center;gap:20px">
             <div style="width:56px;height:64px;border-radius:var(--radius-sm);background:#fee2e2;color:#dc2626;display:grid;place-items:center;font-weight:800;font-size:14px;border:1px solid #fca5a5">
               PDF
@@ -2691,18 +2721,18 @@ function punch() {
 
     <!-- Live Notice Alert Banner -->
     <div class="luxury-card" style="padding:16px 20px;margin-bottom:20px;background:linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);border-left:5px solid #2563eb;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,0.04)">
-      <div style="display:flex;align-items:center;gap:14px">
+      <div style="display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 280px">
         <div style="width:44px;height:44px;border-radius:10px;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid #bfdbfe;flex-shrink:0">
           📌
         </div>
-        <div>
+        <div style="min-width:0;flex:1">
           <div style="font-weight:700;font-size:14.5px;color:var(--navy-900);display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <span>สถานะการตรวจรับ Defect & Punch List หน้างาน</span>
-            <span class="status-pill paid" style="font-size:11.5px;padding:3px 10px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0">
+            <span class="status-pill paid" style="font-size:11.5px;padding:3px 8px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;white-space:normal;display:inline-block;max-width:100%;word-break:break-word">
               🟢 อัปเดตล่าสุด: วันนี้ (${todayThai})
             </span>
           </div>
-          <div style="font-size:12.5px;color:var(--slate-600);margin-top:4px">
+          <div style="font-size:12.5px;color:var(--slate-600);margin-top:4px;word-break:break-word">
             ตรวจสอบร่วมกันระหว่างทีมวิศวกร EPCM, ผู้รับเหมา และ Owner · รวมแบบแปลนครบทั้ง 6 แผ่น (ชั้น 1-3, ดาดฟ้า และผังบริเวณ)
           </div>
         </div>
