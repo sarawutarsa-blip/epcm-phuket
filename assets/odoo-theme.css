@@ -1,0 +1,637 @@
+/* ==========================================================================
+   Glenalmond Phuket EPCM — Odoo 17/18 ERP Workspace Theme Overlay
+   Non-destructive overlay loaded after assets/style.css in odoo-preview.html
+   ========================================================================== */
+
+:root {
+  /* Odoo Signature Palette */
+  --odoo-purple: #714B67;
+  --odoo-purple-dark: #5D3B54;
+  --odoo-purple-soft: #F5EFF3;
+  --odoo-teal: #017E84;
+  --odoo-teal-dark: #01656A;
+  --odoo-teal-soft: #E6F4F5;
+
+  /* Override EPCM design tokens into Odoo Flat ERP tokens */
+  --navy-950: #111827;
+  --navy-900: #212529;
+  --navy-850: #212529;
+  --navy-800: #714B67;
+  --navy-700: #5D3B54;
+  --gold-500: #017E84;
+  --gold-400: #017E84;
+  --gold-300: #B2DFDB;
+  --gold-600: #01656A;
+  --gold-soft: #E6F4F5;
+  --gold-glow: rgba(1, 126, 132, 0.18);
+
+  --emerald-500: #017E84;
+  --emerald-600: #01656A;
+  --emerald-700: #015D62;
+  --emerald-50: #E6F4F5;
+
+  --bg-app: #F8F9FA;
+  --surface-card: #FFFFFF;
+  --border-card: #DEE2E6;
+  --shadow-sm: none;
+  --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-gold: none;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+}
+
+body.odoo-mode {
+  background-color: #F8F9FA;
+  color: #212529;
+  font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* ---------- Replace Left Sidebar Shell with Full-Width Odoo Topbar Shell ---------- */
+.odoo-mode .app-layout {
+  display: block;
+  min-height: 100vh;
+}
+
+/* Keep legacy #sidebar hidden on desktop (app.js still populates #sidebarNav for sync) */
+.odoo-mode .app-sidebar {
+  display: none !important;
+}
+
+.odoo-mode .app-main {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 1. Odoo Top Menu Bar (46px) ---------- */
+.o-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: #FFFFFF;
+  border-bottom: 1px solid #DEE2E6;
+  min-height: 46px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.o-navbar-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+  gap: 2px;
+}
+
+.o-app-switcher-btn {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  color: var(--odoo-purple);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-right: 4px;
+  transition: background-color 0.12s;
+}
+.o-app-switcher-btn:hover {
+  background: var(--odoo-purple-soft);
+}
+
+.o-brand-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #212529;
+  white-space: nowrap;
+  margin-right: 12px;
+  flex-shrink: 0;
+  cursor: pointer;
+  letter-spacing: -0.01em;
+}
+
+.o-top-nav {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+  gap: 1px;
+}
+.o-top-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.o-nav-btn {
+  height: 46px;
+  padding: 0 8.5px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #495057;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.12s, background-color 0.12s, border-color 0.12s;
+  flex-shrink: 0;
+  font-family: inherit;
+}
+.o-nav-btn:hover {
+  color: #111827;
+  background: #F8F9FA;
+}
+.o-nav-btn.active {
+  color: var(--odoo-purple);
+  font-weight: 700;
+  border-bottom-color: var(--odoo-purple);
+}
+
+.o-navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.o-company-chip {
+  font-size: 12px;
+  font-weight: 600;
+  color: #495057;
+  background: #F8F9FA;
+  border: 1px solid #DEE2E6;
+  padding: 3px 9px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+@media (max-width: 1520px) {
+  .o-company-chip {
+    display: none;
+  }
+}
+
+.o-back-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--odoo-teal);
+  text-decoration: none;
+  padding: 4px 9px;
+  border: 1px solid #CED4DA;
+  border-radius: 3px;
+  background: #FFFFFF;
+  white-space: nowrap;
+  transition: all 0.12s;
+}
+.o-back-link:hover {
+  background: var(--odoo-teal-soft);
+  border-color: var(--odoo-teal);
+}
+
+.o-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  background: var(--odoo-purple);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ---------- 2. Odoo Control Panel ---------- */
+.o-control-panel {
+  background: #FFFFFF;
+  border-bottom: 1px solid #DEE2E6;
+  padding: 8px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.o-cp-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.o-btn-primary {
+  background: var(--odoo-purple);
+  color: #FFFFFF;
+  border: 1px solid var(--odoo-purple);
+  border-radius: 4px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+  transition: background-color 0.12s;
+}
+.o-btn-primary:hover {
+  background: var(--odoo-purple-dark);
+  border-color: var(--odoo-purple-dark);
+}
+
+.o-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  min-width: 0;
+}
+.o-breadcrumb-root {
+  color: var(--odoo-teal);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.o-breadcrumb-root:hover {
+  text-decoration: underline;
+}
+.o-breadcrumb-sep {
+  color: #ADB5BD;
+}
+.o-breadcrumb-current {
+  font-weight: 700;
+  color: #212529;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.o-cp-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.o-meta-pill {
+  font-size: 12px;
+  color: #495057;
+  background: #F8F9FA;
+  border: 1px solid #DEE2E6;
+  border-radius: 3px;
+  padding: 4px 9px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.o-meta-pill b {
+  color: #212529;
+}
+
+.o-seg-group {
+  display: inline-flex;
+}
+.o-seg-btn {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #FFFFFF;
+  color: #495057;
+  border: 1px solid #CED4DA;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.o-seg-btn + .o-seg-btn {
+  border-left: 0;
+}
+.o-seg-btn:first-child { border-radius: 4px 0 0 4px; }
+.o-seg-btn:last-child { border-radius: 0 4px 4px 0; }
+.o-seg-btn:hover {
+  background: #F8F9FA;
+  color: #212529;
+}
+.o-seg-btn.active {
+  background: var(--odoo-teal-soft);
+  color: var(--odoo-teal);
+  border-color: var(--odoo-teal);
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- 3. Odoo App Switcher Overlay (9-Dot Grid) ---------- */
+.o-app-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(248, 249, 250, 0.97);
+  backdrop-filter: blur(4px);
+  display: none;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.o-app-drawer.open {
+  display: flex;
+}
+.o-drawer-top {
+  height: 46px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #DEE2E6;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.o-drawer-grid-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 18px;
+}
+.o-drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 960px;
+}
+.o-app-tile {
+  background: #FFFFFF;
+  border: 1px solid #DEE2E6;
+  border-radius: 4px;
+  padding: 18px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.12s, background-color 0.12s;
+  font-family: inherit;
+}
+.o-app-tile:hover {
+  border-color: var(--odoo-purple);
+  background: var(--odoo-purple-soft);
+}
+.o-app-tile.active {
+  border-color: var(--odoo-teal);
+  background: var(--odoo-teal-soft);
+}
+.o-app-tile-code {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 10px;
+  border-radius: 4px;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.03em;
+}
+.o-app-tile-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #212529;
+  line-height: 1.3;
+}
+.o-app-tile-group {
+  font-size: 11px;
+  color: #6C757D;
+  margin-top: 3px;
+}
+
+/* ---------- 4. Workspace Content Overrides (Flat Odoo ERP Look) ---------- */
+.odoo-mode .page-container {
+  padding: 16px 20px 44px;
+  max-width: 1520px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Strip cluttered page subtitles and small decorative icons */
+.odoo-mode .page-banner {
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #DEE2E6;
+  align-items: center;
+}
+.odoo-mode .page-banner-title h1 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #212529;
+  letter-spacing: -0.01em;
+}
+.odoo-mode .page-banner-title p {
+  display: none;
+}
+
+/* Flat Crisp Odoo Cards */
+.odoo-mode .luxury-card {
+  background: #FFFFFF;
+  border: 1px solid #DEE2E6;
+  border-radius: 4px;
+  box-shadow: none;
+}
+.odoo-mode .luxury-card:hover {
+  box-shadow: none;
+  border-color: #CED4DA;
+}
+
+/* KPI Cards: Odoo Purple & Teal Accent Strip, Clean No-Icon Labels */
+.odoo-mode .kpi-grid {
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.odoo-mode .kpi-card {
+  padding: 14px 16px;
+  border-top: 3px solid var(--odoo-purple);
+  border-radius: 4px;
+}
+.odoo-mode .kpi-card.green { border-top-color: var(--odoo-teal); }
+.odoo-mode .kpi-card.gold { border-top-color: #D97706; }
+.odoo-mode .kpi-card.red { border-top-color: #DC2626; }
+
+.odoo-mode .kpi-label {
+  color: #6C757D;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.odoo-mode .kpi-label svg {
+  display: none;
+}
+.odoo-mode .kpi-value {
+  color: #212529;
+  font-size: 21px;
+  font-weight: 700;
+  margin: 5px 0 3px;
+}
+.odoo-mode .kpi-subtext {
+  font-size: 12px;
+  color: #6C757D;
+}
+.odoo-mode .kpi-subtext.positive {
+  color: var(--odoo-teal);
+}
+
+/* Card Headers: Clean Typography, Hide Tiny Decorative SVG Icons */
+.odoo-mode .card-header {
+  background: #FFFFFF;
+  border-bottom: 1px solid #DEE2E6;
+  padding: 10px 16px;
+}
+.odoo-mode .card-header h2 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #212529;
+}
+.odoo-mode .card-header h2 svg {
+  display: none;
+}
+.odoo-mode .card-body {
+  padding: 14px 16px;
+}
+
+/* Odoo Tables (Tree/List View Style) */
+.odoo-mode .luxury-table th,
+.odoo-mode .cost-table th,
+.odoo-mode .payment-table th,
+.odoo-mode table th {
+  background: #F8F9FA !important;
+  color: #495057 !important;
+  border-bottom: 1px solid #DEE2E6 !important;
+  font-weight: 600 !important;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.odoo-mode .luxury-table td,
+.odoo-mode .cost-table td,
+.odoo-mode .payment-table td {
+  border-bottom: 1px solid #E9ECEF;
+  color: #212529;
+}
+.odoo-mode .luxury-table tbody tr:hover,
+.odoo-mode .cost-table tbody tr:hover,
+.odoo-mode .payment-table tbody tr:hover {
+  background-color: #F1F5F9 !important;
+}
+.odoo-mode table button {
+  white-space: nowrap;
+}
+
+/* Buttons & Controls in Odoo Style */
+.odoo-mode .btn-navy,
+.odoo-mode .btn-primary {
+  background: var(--odoo-purple) !important;
+  border-color: var(--odoo-purple) !important;
+  color: #FFFFFF !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+.odoo-mode .btn-navy:hover,
+.odoo-mode .btn-primary:hover {
+  background: var(--odoo-purple-dark) !important;
+  border-color: var(--odoo-purple-dark) !important;
+}
+
+.odoo-mode .btn-outline,
+.odoo-mode .btn-secondary {
+  background: #FFFFFF !important;
+  color: #212529 !important;
+  border: 1px solid #CED4DA !important;
+  border-radius: 4px !important;
+}
+.odoo-mode .btn-outline:hover,
+.odoo-mode .btn-secondary:hover {
+  background: #F8F9FA !important;
+  border-color: var(--odoo-teal) !important;
+  color: var(--odoo-teal) !important;
+}
+
+.odoo-mode .form-select,
+.odoo-mode .form-input,
+.odoo-mode input[type="text"],
+.odoo-mode input[type="search"],
+.odoo-mode select {
+  border: 1px solid #CED4DA !important;
+  border-radius: 4px !important;
+  background-color: #FFFFFF;
+  color: #212529;
+}
+.odoo-mode input:focus,
+.odoo-mode select:focus {
+  border-color: var(--odoo-teal) !important;
+  outline: 2px solid rgba(1, 126, 132, 0.14);
+}
+
+/* Manpower Stat Boxes */
+.odoo-mode .mp-stat-box {
+  background: #FFFFFF !important;
+  border: 1px solid #DEE2E6 !important;
+  border-top: 3px solid var(--odoo-purple) !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+.odoo-mode .mp-stat-box.highlight {
+  background: #FFFFFF !important;
+  border-top-color: var(--odoo-teal) !important;
+}
+.odoo-mode .mp-stat-box strong {
+  color: #212529 !important;
+}
+.odoo-mode .mp-stat-box.highlight strong {
+  color: var(--odoo-teal) !important;
+}
+.odoo-mode .mp-stat-box span {
+  color: #6C757D !important;
+}
+
+/* Status Pills & Badges */
+.odoo-mode .status-pill {
+  border-radius: 12px;
+  font-weight: 600;
+}
+.odoo-mode .progress-bar-fill,
+.odoo-mode .bar-fill {
+  background: var(--odoo-teal);
+}
+
+/* Responsive Adjustments (Mobile 375px safe) */
+@media (max-width: 768px) {
+  .o-navbar {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .o-brand-title {
+    font-size: 13.5px;
+    margin-right: 6px;
+  }
+  .o-company-chip,
+  .o-meta-pill {
+    display: none;
+  }
+  .o-control-panel {
+    padding: 8px 12px;
+  }
+  .o-cp-right {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .odoo-mode .page-container {
+    padding: 12px 12px 36px;
+  }
+  .o-drawer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
