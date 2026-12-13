@@ -6,16 +6,16 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Glenalmond Phuket · EPCM Control (Odoo UI Preview)</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23714B67'/%3E%3Cpath d='M18 15h28v8H27v8h15v8H27v10h19v8H18z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <title>Glenalmond Phuket · EPCM Control (Odoo + School Theme Preview)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230b2345'/%3E%3Cpath d='M18 15h28v8H27v8h15v8H27v10h19v8H18z' fill='%23c5a869'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Base EPCM Styles + Odoo ERP Overlay -->
+  <!-- Base EPCM Styles + Odoo Glenalmond Theme Overlay -->
   <link rel="stylesheet" href="assets/style.css?v=41">
-  <link rel="stylesheet" href="assets/odoo-theme.css?v=1">
+  <link rel="stylesheet" href="assets/odoo-theme.css?v=2">
 </head>
 <body class="odoo-mode">
   <div class="app-layout">
@@ -26,7 +26,7 @@
     </aside>
 
     <main class="app-main">
-      <!-- 1. Odoo Top Menu Bar -->
+      <!-- 1. Glenalmond Navy Top Menu Bar (Odoo ERP Structure) -->
       <header class="o-navbar">
         <div class="o-navbar-left">
           <button class="o-app-switcher-btn" id="oAppSwitcherBtn" onclick="toggleOdooAppDrawer()" title="เปิดเมนูโมดูลทั้งหมด (App Switcher)" aria-label="App Switcher">
@@ -43,7 +43,10 @@
             </svg>
           </button>
 
-          <span class="o-brand-title" onclick="odooGo('Executive Dashboard')">EPCM Phuket</span>
+          <!-- Official Glenalmond Phuket School Logo -->
+          <button class="o-brand-logo-btn" onclick="odooGo('Executive Dashboard')" title="Glenalmond Phuket International School">
+            <img class="o-brand-logo-img" src="assets/glenalmond-phuket-logo.png" alt="Glenalmond Phuket">
+          </button>
 
           <!-- Horizontal Top Navigation (All 13 Real Pages) -->
           <nav class="o-top-nav" id="oTopNav" aria-label="Primary navigation">
@@ -64,7 +67,6 @@
         </div>
 
         <div class="o-navbar-right">
-          <span class="o-company-chip">Glenalmond Phuket</span>
           <a class="o-back-link" href="index.html">หน้าเดิม</a>
           <div class="o-avatar" title="Project Director · WCE EPCM">PM</div>
         </div>
@@ -75,7 +77,7 @@
         <div class="o-cp-left">
           <button class="o-btn-primary" onclick="toggleOdooAppDrawer()">All Apps (13)</button>
           <div class="o-breadcrumb">
-            <span class="o-breadcrumb-root" onclick="odooGo('Executive Dashboard')">EPCM</span>
+            <span class="o-breadcrumb-root" onclick="odooGo('Executive Dashboard')">Glenalmond EPCM</span>
             <span class="o-breadcrumb-sep">/</span>
             <span class="o-breadcrumb-current" id="oBreadcrumbPage">Executive Dashboard</span>
           </div>
@@ -101,7 +103,10 @@
   <!-- Odoo 9-Dot App Switcher Overlay -->
   <div class="o-app-drawer" id="oAppDrawer" role="dialog" aria-modal="true" aria-label="App Switcher">
     <div class="o-drawer-top">
-      <b style="color:#714B67;font-size:14px">Glenalmond Phuket EPCM · All Modules</b>
+      <div class="o-drawer-brand">
+        <img class="o-brand-logo-img" src="assets/glenalmond-phuket-logo.png" alt="Glenalmond Phuket">
+        <span style="color:#DFC790">· All EPCM Modules</span>
+      </div>
       <button class="o-back-link" onclick="toggleOdooAppDrawer()">ปิด (Esc)</button>
     </div>
     <div class="o-drawer-grid-wrap">
@@ -117,17 +122,17 @@
 
   <script>
     const ODOO_MODULES = [
-      { page: 'Executive Dashboard', code: 'EX', group: 'Overview', color: '#714B67' },
-      { page: 'S-Curve', code: 'SC', group: 'Overview', color: '#017E84' },
-      { page: 'Manpower', code: 'MP', group: 'Contractors & Site', color: '#0F766E' },
-      { page: 'Contractor Progress', code: 'PR', group: 'Contractors & Site', color: '#5D3B54' },
-      { page: 'Contractor Contract', code: 'CT', group: 'Contractors & Site', color: '#714B67' },
-      { page: 'Payment', code: 'PM', group: 'Financials', color: '#017E84' },
-      { page: 'Cost Summary', code: 'CS', group: 'Financials', color: '#475569' },
-      { page: 'Meeting', code: 'MT', group: 'Project Control', color: '#8B5E83' },
+      { page: 'Executive Dashboard', code: 'EX', group: 'Overview', color: '#0B2345' },
+      { page: 'S-Curve', code: 'SC', group: 'Overview', color: '#1C437C' },
+      { page: 'Manpower', code: 'MP', group: 'Contractors & Site', color: '#047857' },
+      { page: 'Contractor Progress', code: 'PR', group: 'Contractors & Site', color: '#12315E' },
+      { page: 'Contractor Contract', code: 'CT', group: 'Contractors & Site', color: '#9B7E3F' },
+      { page: 'Payment', code: 'PM', group: 'Financials', color: '#0B2345' },
+      { page: 'Cost Summary', code: 'CS', group: 'Financials', color: '#334155' },
+      { page: 'Meeting', code: 'MT', group: 'Project Control', color: '#1C437C' },
       { page: 'Action Tracker', code: 'AT', group: 'Project Control', color: '#B45309' },
-      { page: 'Monthly Report', code: 'MR', group: 'Project Control', color: '#334155' },
-      { page: 'EPCM Work Status', code: 'WS', group: 'Engineering & QA', color: '#0E7490' },
+      { page: 'Monthly Report', code: 'MR', group: 'Project Control', color: '#475569' },
+      { page: 'EPCM Work Status', code: 'WS', group: 'Engineering & QA', color: '#0F766E' },
       { page: 'Drawing / As-Built', code: 'DR', group: 'Engineering & QA', color: '#64748B' },
       { page: 'Punch List', code: 'PL', group: 'Engineering & QA', color: '#9F1239' }
     ];
@@ -160,7 +165,6 @@
       if (drawer) drawer.classList.toggle('open');
     }
 
-    // Wrap app.js show() so internal cross-page links keep Odoo topbar & breadcrumb in sync
     if (typeof window.show === 'function') {
       const _origShow = window.show;
       window.show = function(pageName) {
@@ -169,7 +173,6 @@
       };
     }
 
-    // Populate App Switcher Grid
     const drawerGrid = document.getElementById('oDrawerGrid');
     if (drawerGrid) {
       drawerGrid.innerHTML = ODOO_MODULES.map(m => `
@@ -188,7 +191,6 @@
       }
     });
 
-    // Sync initial page state on load
     window.addEventListener('DOMContentLoaded', () => {
       const activeNav = document.querySelector('.nav-link.active');
       syncOdooChrome(activeNav ? activeNav.dataset.page : 'Executive Dashboard');
